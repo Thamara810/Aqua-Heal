@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  fish-disease-classifier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fish_disease_classifier
+    ports:
+      - "5000:5000"
+    environment:
+      - MODEL_PATH=/app/model/fish_disease_classifier_resnet50.h5
+      - MONGO_URI=mongodb://mongodb:27017/
+    volumes:
+      # Optional: mount model externally so you don't have to rebuild on model update
+      - ./model:/app/model:ro
+    depends_on:
+      - mongodb
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  mongodb:
+    image: mongo:latest
+    container_name: fish_disease_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – AquaScan AI</title>
+  <meta name="description" content="Learn about AquaScan AI — an academic research project using deep learning to classify freshwater fish diseases with a two-stage MobileNetV2 + ResNet-50 AI pipeline." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/static/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ── Animated background particles ───────────────────────────────────────── -->
+<div class="bg-particles" id="particles"></div>
+
+<!-- ── Navigation ───────────────────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="/" class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="20" fill="url(#brandGrad)"/>
+          <path d="M8 20c0 0 4-8 12-8s12 8 12 8-4 8-12 8S8 20 8 20z" fill="white" fill-opacity="0.15"/>
+          <ellipse cx="20" cy="20" rx="8" ry="5" fill="white" fill-opacity="0.9"/>
+          <circle cx="23" cy="18.5" r="1.5" fill="#0ea5e9"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40">
+              <stop stop-color="#0ea5e9"/>
+              <stop offset="1" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand-name">AquaScan <span class="brand-ai">AI</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/#classifier" class="nav-link">Classifier</a>
+      <a href="/#diseases" class="nav-link">Diseases</a>
+      <a href="/about" class="nav-link active">About</a>
+      {% if current_user.is_authenticated %}
+      <a href="/dashboard" class="nav-link">Dashboard</a>
+      <a href="/logout" class="nav-link nav-link-logout">Logout</a>
+      {% else %}
+      <a href="/login" class="nav-link">Login</a>
+      <a href="/register" class="nav-link nav-link-register">Register</a>
+      {% endif %}
+      <div class="nav-badge">
+        <span class="badge-dot"></span>
+        Live Model
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── About Hero ─────────────────────────────────────────────────────────── -->
+<section class="about-hero" id="about-hero">
+  <div class="container">
+    <div class="about-hero-pill">
+      <span class="pill-dot"></span>
+      Academic Research Project
+    </div>
+    <h1 class="about-hero-title">
+      About <span class="gradient-text">AquaScan AI</span>
+    </h1>
+    <p class="about-hero-subtitle">
+      A deep learning platform for automated freshwater fish disease classification,
+      built as an academic research project to explore the intersection of computer vision
+      and aquaculture health management.
+    </p>
+  </div>
+</section>
+
+<!-- ── Mission Section ────────────────────────────────────────────────────── -->
+<section class="section" id="mission">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-card about-card-featured">
+        <div class="about-card-glow"></div>
+        <div class="about-card-icon">🎯</div>
+        <h2 class="about-card-title">Our Mission</h2>
+        <p class="about-card-text">
+          AquaScan AI aims to provide an accessible, AI-powered diagnostic tool that helps
+          fish farmers and aquaculture professionals quickly identify common freshwater fish
+          diseases. Early detection is critical — it can reduce fish mortality, limit the
+          spread of infections, and lower economic losses in the aquaculture industry.
+        </p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🧠</div>
+        <h2 class="about-card-title">Why Deep Learning?</h2>
+        <p class="about-card-text">
+          Traditional disease diagnosis relies on expert knowledge and lab testing, which
+          can be time-consuming and expensive. Deep learning models can analyse visual
+          patterns in fish images with high accuracy, enabling instant preliminary
+          diagnosis even in resource-limited settings.
+        </p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🌊</div>
+        <h2 class="about-card-title">Impact on Aquaculture</h2>
+        <p class="about-card-text">
+          Fish diseases cause billions in global losses annually. By providing fast,
+          accessible AI-based screening, AquaScan AI supports sustainable aquaculture
+          practices and empowers fish farmers with actionable health insights.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Technology Stack ────────────────────────────────────────────────────── -->
+<section class="section section-dark" id="tech-stack">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Technology <span class="gradient-text">Stack</span></h2>
+      <p class="section-subtitle">Powered by state-of-the-art deep learning architectures and modern web technologies.</p>
+    </div>
+
+    <div class="tech-pipeline">
+      <!-- Stage 1 -->
+      <div class="tech-stage">
+        <div class="tech-stage-badge">Stage 1</div>
+        <div class="tech-stage-card">
+          <div class="tech-stage-header">
+            <span class="tech-stage-icon">🐟</span>
+            <h3 class="tech-stage-title">Fish Detection</h3>
+          </div>
+          <div class="tech-stage-model">MobileNetV2</div>
+          <p class="tech-stage-framework">TensorFlow / Keras</p>
+          <div class="tech-stage-details">
+            <div class="tech-detail-item">
+              <span class="tech-detail-label">Task</span>
+              <span class="tech-detail-value">Binary Classification</span>
+            </div>
+            <div class="tech-detail-item">
+              <span class="tech-detail-label">Input</span>
+              <span class="tech-detail-value">224 × 224 px</span>
+            </div>
+            <div class="tech-detail-item">
+              <span class="tech-detail-label">Output</span>
+              <span class="tech-detail-value">Fish / Not Fish</span>
+            </div>
+          </div>
+          <p class="tech-stage-desc">
+            Acts as a gatekeeper — validates that the uploaded image contains a fish
+            before passing it to the disease classifier. This prevents spurious
+            predictions on non-fish images.
+          </p>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="tech-pipeline-arrow">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="tech-stage">
+        <div class="tech-stage-badge stage-badge-accent">Stage 2</div>
+        <div class="tech-stage-card">
+          <div class="tech-stage-header">
+            <span class="tech-stage-icon">🔬</span>
+            <h3 class="tech-stage-title">Disease Classification</h3>
+          </div>
+          <div class="tech-stage-model">ResNet-50</div>
+          <p class="tech-stage-framework">PyTorch</p>
+          <div class="tech-stage-details">
+            <div class="tech-detail-item">
+              <span class="tech-detail-label">Task</span>
+              <span class="tech-detail-value">Multi-class (7 classes)</span>
+            </div>
+            <div class="tech-detail-item">
+              <span class="tech-detail-label">Input</span>
+              <span class="tech-detail-value">224 × 224 px</span>
+            </div>
+            <div class="tech-detail-item">
+              <span class="tech-detail-label">Architecture</span>
+              <span class="tech-detail-value">50-layer Residual Net</span>
+            </div>
+          </div>
+          <p class="tech-stage-desc">
+            Classifies verified fish images into one of 7 categories — 6 disease
+            conditions plus healthy. Provides confidence scores and treatment
+            recommendations for each prediction.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech Badges -->
+    <div class="tech-badges">
+      <div class="tech-badge">
+        <span class="tech-badge-icon">🐍</span>
+        <span>Python</span>
+      </div>
+      <div class="tech-badge">
+        <span class="tech-badge-icon">🌶️</span>
+        <span>Flask</span>
+      </div>
+      <div class="tech-badge">
+        <span class="tech-badge-icon">🔥</span>
+        <span>PyTorch</span>
+      </div>
+      <div class="tech-badge">
+        <span class="tech-badge-icon">🧮</span>
+        <span>TensorFlow</span>
+      </div>
+      <div class="tech-badge">
+        <span class="tech-badge-icon">🐳</span>
+        <span>Docker</span>
+      </div>
+      <div class="tech-badge">
+        <span class="tech-badge-icon">🖼️</span>
+        <span>Pillow</span>
+      </div>
+      <div class="tech-badge">
+        <span class="tech-badge-icon">📊</span>
+        <span>NumPy</span>
+      </div>
+      <div class="tech-badge">
+        <span class="tech-badge-icon">💾</span>
+        <span>h5py</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Disease Classes Overview ────────────────────────────────────────────── -->
+<section class="section" id="classes-overview">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Classification <span class="gradient-text">Categories</span></h2>
+      <p class="section-subtitle">The model is trained to identify 7 freshwater fish disease categories with associated severity levels.</p>
+    </div>
+    <div class="classes-table-wrap">
+      <table class="classes-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Disease</th>
+            <th>Type</th>
+            <th>Severity</th>
+            <th>Key Symptoms</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="table-icon">🦠</td>
+            <td class="table-name">Aeromoniasis</td>
+            <td><span class="table-type tag-bacterial">Bacterial</span></td>
+            <td><span class="table-sev severity-high">High</span></td>
+            <td class="table-symptoms">Haemorrhagic spots, ulcers, fin rot</td>
+          </tr>
+          <tr>
+            <td class="table-icon">🫧</td>
+            <td class="table-name">Bacterial Gill Disease</td>
+            <td><span class="table-type tag-bacterial">Bacterial</span></td>
+            <td><span class="table-sev severity-medium">Medium</span></td>
+            <td class="table-symptoms">Gill clubbing, laboured breathing</td>
+          </tr>
+          <tr>
+            <td class="table-icon">🔴</td>
+            <td class="table-name">Bacterial Red Disease</td>
+            <td><span class="table-type tag-bacterial">Bacterial</span></td>
+            <td><span class="table-sev severity-high">High</span></td>
+            <td class="table-symptoms">Red streaks on body and fins</td>
+          </tr>
+          <tr>
+            <td class="table-icon">✅</td>
+            <td class="table-name">Healthy Fish</td>
+            <td><span class="table-type tag-healthy">Healthy</span></td>
+            <td><span class="table-sev severity-none">None</span></td>
+            <td class="table-symptoms">Normal coloration and behaviour</td>
+          </tr>
+          <tr>
+            <td class="table-icon">🐛</td>
+            <td class="table-name">Parasitic Diseases</td>
+            <td><span class="table-type tag-parasitic">Parasitic</span></td>
+            <td><span class="table-sev severity-medium">Medium</span></td>
+            <td class="table-symptoms">White spots, flashing, scratching</td>
+          </tr>
+          <tr>
+            <td class="table-icon">🍄</td>
+            <td class="table-name">Saprolegniasis</td>
+            <td><span class="table-type tag-fungal">Fungal</span></td>
+            <td><span class="table-sev severity-medium">Medium</span></td>
+            <td class="table-symptoms">Cotton-like white/grey growths</td>
+          </tr>
+          <tr>
+            <td class="table-icon">🐟</td>
+            <td class="table-name">White Tail Disease</td>
+            <td><span class="table-type tag-viral">Viral</span></td>
+            <td><span class="table-sev severity-high">High</span></td>
+            <td class="table-symptoms">Whitening of tail region</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── Disclaimer ──────────────────────────────────────────────────────────── -->
+<section class="section section-dark" id="disclaimer">
+  <div class="container">
+    <div class="disclaimer-card">
+      <div class="disclaimer-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="disclaimer-content">
+        <h3 class="disclaimer-title">Academic Disclaimer</h3>
+        <p class="disclaimer-text">
+          AquaScan AI is developed as an academic research project and is intended for
+          educational and preliminary screening purposes only. It is <strong>not</strong> a
+          substitute for professional veterinary diagnosis. Always consult a qualified
+          aquaculture veterinarian for definitive disease identification and treatment plans.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <a href="/" class="brand">
+        <div class="brand-icon brand-icon-sm">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="20" fill="url(#brandGrad2)"/>
+            <ellipse cx="20" cy="20" rx="8" ry="5" fill="white" fill-opacity="0.9"/>
+            <circle cx="23" cy="18.5" r="1.5" fill="#0ea5e9"/>
+            <defs><linearGradient id="brandGrad2" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+          </svg>
+        </div>
+        <span class="brand-name">AquaScan AI</span>
+      </a>
+      <p class="footer-note">Built for academic research. Not a substitute for professional veterinary advice.</p>
+      <p class="footer-copy">© 2026 Fish Disease Classifier — MobileNetV2 + ResNet-50 Pipeline</p>
+    </div>
+  </div>
+</footer>
+
+{% include 'chat_widget.html' %}
+<script src="/static/js/main.js"></script>
+</body>
+</html>

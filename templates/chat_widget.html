@@ -1,0 +1,37 @@
+<!-- ── Floating Chatbot Widget ─────────────────────────────────────────────── -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-bot-avatar">🤖</div>
+        <div>
+          <div class="chat-bot-name">AquaBot</div>
+          <div class="chat-bot-status">Online</div>
+        </div>
+      </div>
+      <button class="chat-close-btn" id="chatCloseBtn">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-message bot-message">
+        <div class="message-content">
+          Hi! I'm AquaBot. I can answer any questions you have about ornamental fish, aquaculture, and fish diseases. How can I help you today?
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Ask about fish care..." autocomplete="off" />
+      <button class="chat-send-btn" id="chatSendBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <button class="chat-toggle-btn" id="chatToggleBtn">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
