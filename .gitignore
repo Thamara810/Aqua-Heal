@@ -4,3 +4,9 @@ __pycache__/
 .env
 .ipynb_checkpoints/
 *.log
+
+# Large model files — store locally or use Git LFS
+model/*.h5
+model/*.pt
+model/*.pth
+model/*.bin
