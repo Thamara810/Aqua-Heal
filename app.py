@@ -3,6 +3,7 @@ import io
 import json
 import base64
 import logging
+import concurrent.futures
 from datetime import datetime
 
 import numpy as np
@@ -50,13 +51,17 @@ except Exception as e:
     predictions_collection = None
 
 # ── Gemini API setup ───────────────────────────────────────────────────────────
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyAVZWPnd54ZVsaF0jmPxOVdsof9SVxvqfA")
+# IMPORTANT: set GEMINI_API_KEY as an environment variable — never hardcode it.
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 gemini_client = None
-try:
-    gemini_client = genai.Client(api_key=GEMINI_API_KEY)
-    logger.info("Initialized Gemini API Client.")
-except Exception as e:
-    logger.error(f"Failed to initialize Gemini Client: {e}")
+if not GEMINI_API_KEY:
+    logger.warning("GEMINI_API_KEY is not set. Chatbot will be unavailable.")
+else:
+    try:
+        gemini_client = genai.Client(api_key=GEMINI_API_KEY)
+        logger.info("Initialized Gemini API Client.")
+    except Exception as e:
+        logger.error(f"Failed to initialize Gemini Client: {e}")
 
 # ── Flask-Login setup ──────────────────────────────────────────────────────────
 login_manager = LoginManager()
@@ -528,12 +533,12 @@ def chat():
     data = request.get_json()
     if not data or "message" not in data:
         return jsonify({"error": "No message provided"}), 400
-        
+
     user_message = data["message"]
-    
+
     if not gemini_client:
         return jsonify({"error": "Chatbot is currently unavailable due to configuration issues."}), 503
-        
+
     try:
         system_instruction = (
             "You are AquaBot, an expert AI assistant specializing in ornamental fish, aquaculture, "
@@ -542,17 +547,30 @@ def chat():
             "If the user asks something completely unrelated to fish, aquaculture, or the AquaScan AI app, "
             "politely decline to answer and remind them of your specific expertise."
         )
-        
-        # Combine instruction and message for simplicity, or use system_instruction if supported in this SDK version
+
         prompt = f"{system_instruction}\n\nUser query: {user_message}"
-        
-        response = gemini_client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt
-        )
+
+        # Run the Gemini API call in a thread so we can enforce a hard timeout.
+        # The google-genai SDK does not expose per-request timeout on generate_content,
+        # so concurrent.futures is the reliable cross-version alternative.
+        def _call_gemini():
+            return gemini_client.models.generate_content(
+                model="gemini-2.5-flash-lite",
+                contents=prompt,
+            )
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+            future = executor.submit(_call_gemini)
+            try:
+                response = future.result(timeout=25)  # 25-second hard limit
+            except concurrent.futures.TimeoutError:
+                logger.warning("Gemini API call timed out after 25 seconds")
+                return jsonify({"error": "AquaBot took too long to respond. Please try again."}), 504
+
         return jsonify({"reply": response.text})
+
     except Exception as e:
-        logger.exception("Gemini API error")
+        logger.exception("Gemini API error: %s", e)
         return jsonify({"error": "Sorry, I encountered an error connecting to my AI brain. Please try again later."}), 500
 
 

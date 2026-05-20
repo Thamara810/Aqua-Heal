@@ -337,14 +337,21 @@ if (chatWidget) {
     // Add typing indicator
     const typingId = showTyping();
 
+    // Abort the request if the server takes more than 30 seconds to respond,
+    // preventing the chat window from hanging indefinitely.
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000);
+
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text })
+        body: JSON.stringify({ message: text }),
+        signal: controller.signal
       });
+      clearTimeout(timeoutId);
       const data = await response.json();
-      
+
       removeTyping(typingId);
 
       if (response.ok && data.reply) {
@@ -355,8 +362,13 @@ if (chatWidget) {
         appendMessage(data.error || 'Oops, something went wrong!', 'bot');
       }
     } catch (err) {
+      clearTimeout(timeoutId);
       removeTyping(typingId);
-      appendMessage('Sorry, I cannot connect to the server right now.', 'bot');
+      if (err.name === 'AbortError') {
+        appendMessage('⏱️ Request timed out. AquaBot is taking too long — please try again.', 'bot');
+      } else {
+        appendMessage('Sorry, I cannot connect to the server right now.', 'bot');
+      }
     } finally {
       chatSendBtn.disabled = false;
       chatInput.focus();

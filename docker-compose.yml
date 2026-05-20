@@ -11,6 +11,7 @@ services:
     environment:
       - MODEL_PATH=/app/model/fish_disease_classifier_resnet50.h5
       - MONGO_URI=mongodb://mongodb:27017/
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
     volumes:
       # Optional: mount model externally so you don't have to rebuild on model update
       - ./model:/app/model:ro
